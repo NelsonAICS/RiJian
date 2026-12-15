@@ -1,0 +1,546 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0255716EBBF9CBC7B637D7F2 /* StatusPlacementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44188328BC920E79F498D743 /* StatusPlacementTests.swift */; };
+		3636BACE66EE94434D32D623 /* 模板-简明日报.md in Resources */ = {isa = PBXBuildFile; fileRef = BBAE4E439F76CD5CAE195782 /* 模板-简明日报.md */; };
+		430996FA09F84C6046DE7EB6 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = E27F333368871757FFDC23E1 /* Models.swift */; };
+		48964728C558E39101A6751B /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0B71BBEF4FCB25F0E5F592D /* App.swift */; };
+		4A939140351CF09145335F9F /* Session.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89AB8459C1F8AF15AC137D08 /* Session.swift */; };
+		50B5F4BBDB16F720B31EC3B0 /* StatusPlacement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24CC3F7FEE78C5345F09A0B1 /* StatusPlacement.swift */; };
+		54A7E8EC758891A4CC7B50BC /* Editors.swift in Sources */ = {isa = PBXBuildFile; fileRef = D11963C3997F8758C3ABAB61 /* Editors.swift */; };
+		65C501C7486050AC2A6302EF /* BehaviorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B504EC2BFFDF54900975466 /* BehaviorTests.swift */; };
+		6D76E495F414CFFEA2549185 /* SessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B4DA40865FDF5E703393227 /* SessionTests.swift */; };
+		72350C078947BB1A92B506A1 /* Organize.swift in Sources */ = {isa = PBXBuildFile; fileRef = 787A648AF3D490A43A9E463A /* Organize.swift */; };
+		72F62A920533EF2D8907929F /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43ADA1B4ADDF33F7D3437491 /* Components.swift */; };
+		745E40D6A33B56053A92E7DD /* 模板-每周回顾.md in Resources */ = {isa = PBXBuildFile; fileRef = 5FD2095E998961A3CCBA4089 /* 模板-每周回顾.md */; };
+		782A6F1CBA63C7B748DB17B7 /* Menu.png in Resources */ = {isa = PBXBuildFile; fileRef = 2A7EE2AC40F2B06AC82EE9D8 /* Menu.png */; };
+		814A3ACC911B0CCAA0DC352C /* 模板-简明日报.md in Resources */ = {isa = PBXBuildFile; fileRef = BBAE4E439F76CD5CAE195782 /* 模板-简明日报.md */; };
+		83C2097C340895CCB5B5220C /* StatusPlacement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24CC3F7FEE78C5345F09A0B1 /* StatusPlacement.swift */; };
+		9E392581F75C96B96104723D /* Session.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89AB8459C1F8AF15AC137D08 /* Session.swift */; };
+		A02F9513B5DFA1FCF67A0FAF /* StoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F8D32063B78EF4F6EAEB47D /* StoreTests.swift */; };
+		A2682CBC6CCCC62F30FAA520 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2961C51D2C5DAE4FDCAFA337 /* Store.swift */; };
+		AD3F1E21C983B74D54950E46 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = E27F333368871757FFDC23E1 /* Models.swift */; };
+		C2F508E1AFAE7F7F588650B6 /* ReportViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0039B3CE749E85F1E22ACD51 /* ReportViews.swift */; };
+		C7B4DBD13C8DD474AFB0E7D1 /* Preview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EA93AB7B8CA5E77BDF1F316 /* Preview.swift */; };
+		C95812A75BEE8681FACC19CF /* Reports.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A6A218E9696AC7423980A18 /* Reports.swift */; };
+		CB33FF39388E21BE21891EE3 /* 模板-项目进展.md in Resources */ = {isa = PBXBuildFile; fileRef = A9D7EB2B68A1C7A19051F8C9 /* 模板-项目进展.md */; };
+		D560BF1B449FB69A8BD43666 /* Reports.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A6A218E9696AC7423980A18 /* Reports.swift */; };
+		D75DC4501FCDA9C24488DAD5 /* 模板-项目进展.md in Resources */ = {isa = PBXBuildFile; fileRef = A9D7EB2B68A1C7A19051F8C9 /* 模板-项目进展.md */; };
+		DBC276AC03887DC443F824DC /* 模板-每周回顾.md in Resources */ = {isa = PBXBuildFile; fileRef = 5FD2095E998961A3CCBA4089 /* 模板-每周回顾.md */; };
+		DE654C0DA82D90E526B973A1 /* 晨湖.png in Resources */ = {isa = PBXBuildFile; fileRef = F1865DD56F083872BD004C57 /* 晨湖.png */; };
+		F035BAF9EBD77F7D549E37D8 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2961C51D2C5DAE4FDCAFA337 /* Store.swift */; };
+		F59C3BDCE5E5B56FA5C23D22 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = 70E665B83F64867E9470AD28 /* AppIcon.icns */; };
+		FF5DC05AA4F00B732813CED8 /* Panel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 594DE876861DD7B9BE3013A8 /* Panel.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0039B3CE749E85F1E22ACD51 /* ReportViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportViews.swift; sourceTree = "<group>"; };
+		0EA93AB7B8CA5E77BDF1F316 /* Preview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preview.swift; sourceTree = "<group>"; };
+		1A6A218E9696AC7423980A18 /* Reports.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reports.swift; sourceTree = "<group>"; };
+		24CC3F7FEE78C5345F09A0B1 /* StatusPlacement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusPlacement.swift; sourceTree = "<group>"; };
+		2961C51D2C5DAE4FDCAFA337 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		2A7EE2AC40F2B06AC82EE9D8 /* Menu.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Menu.png; sourceTree = "<group>"; };
+		2B4DA40865FDF5E703393227 /* SessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionTests.swift; sourceTree = "<group>"; };
+		43ADA1B4ADDF33F7D3437491 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		44188328BC920E79F498D743 /* StatusPlacementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusPlacementTests.swift; sourceTree = "<group>"; };
+		4F8D32063B78EF4F6EAEB47D /* StoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreTests.swift; sourceTree = "<group>"; };
+		594DE876861DD7B9BE3013A8 /* Panel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Panel.swift; sourceTree = "<group>"; };
+		5FD2095E998961A3CCBA4089 /* 模板-每周回顾.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "模板-每周回顾.md"; sourceTree = "<group>"; };
+		6B504EC2BFFDF54900975466 /* BehaviorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BehaviorTests.swift; sourceTree = "<group>"; };
+		70E665B83F64867E9470AD28 /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
+		787A648AF3D490A43A9E463A /* Organize.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Organize.swift; sourceTree = "<group>"; };
+		89AB8459C1F8AF15AC137D08 /* Session.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Session.swift; sourceTree = "<group>"; };
+		A41772AAF2795B5E3A7957E6 /* 日笺.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "日笺.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A9D7EB2B68A1C7A19051F8C9 /* 模板-项目进展.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "模板-项目进展.md"; sourceTree = "<group>"; };
+		BBAE4E439F76CD5CAE195782 /* 模板-简明日报.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "模板-简明日报.md"; sourceTree = "<group>"; };
+		BE24C25FD581481C97794D86 /* RiJianTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RiJianTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D11963C3997F8758C3ABAB61 /* Editors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Editors.swift; sourceTree = "<group>"; };
+		E0B71BBEF4FCB25F0E5F592D /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		E27F333368871757FFDC23E1 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		F1865DD56F083872BD004C57 /* 晨湖.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "晨湖.png"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1592B4A5484DE2685655ECD5 /* 设计源文件 */ = {
+			isa = PBXGroup;
+			children = (
+				F1865DD56F083872BD004C57 /* 晨湖.png */,
+			);
+			path = "设计源文件";
+			sourceTree = "<group>";
+		};
+		396E12EBCF382EFBDCA6CBA4 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A41772AAF2795B5E3A7957E6 /* 日笺.app */,
+				BE24C25FD581481C97794D86 /* RiJianTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		629C17DE856A8C83A136B9B7 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				6B504EC2BFFDF54900975466 /* BehaviorTests.swift */,
+				2B4DA40865FDF5E703393227 /* SessionTests.swift */,
+				44188328BC920E79F498D743 /* StatusPlacementTests.swift */,
+				4F8D32063B78EF4F6EAEB47D /* StoreTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		83DC0C55018E8B745035928C /* 模板与示例 */ = {
+			isa = PBXGroup;
+			children = (
+				BBAE4E439F76CD5CAE195782 /* 模板-简明日报.md */,
+				5FD2095E998961A3CCBA4089 /* 模板-每周回顾.md */,
+				A9D7EB2B68A1C7A19051F8C9 /* 模板-项目进展.md */,
+			);
+			path = "模板与示例";
+			sourceTree = "<group>";
+		};
+		8B35B50157F2B72A478A99E9 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				E27F333368871757FFDC23E1 /* Models.swift */,
+				1A6A218E9696AC7423980A18 /* Reports.swift */,
+				24CC3F7FEE78C5345F09A0B1 /* StatusPlacement.swift */,
+				2961C51D2C5DAE4FDCAFA337 /* Store.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		9840BA0F75B7AE29B1858FB0 /* RiJian */ = {
+			isa = PBXGroup;
+			children = (
+				E0B71BBEF4FCB25F0E5F592D /* App.swift */,
+				0EA93AB7B8CA5E77BDF1F316 /* Preview.swift */,
+				89AB8459C1F8AF15AC137D08 /* Session.swift */,
+				8B35B50157F2B72A478A99E9 /* Core */,
+				AB12188027D55AA896CB187E /* Resources */,
+				B47D5E045EE5B1D4AA982450 /* Views */,
+			);
+			path = RiJian;
+			sourceTree = "<group>";
+		};
+		AB12188027D55AA896CB187E /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				70E665B83F64867E9470AD28 /* AppIcon.icns */,
+				2A7EE2AC40F2B06AC82EE9D8 /* Menu.png */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		B47D5E045EE5B1D4AA982450 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				43ADA1B4ADDF33F7D3437491 /* Components.swift */,
+				D11963C3997F8758C3ABAB61 /* Editors.swift */,
+				787A648AF3D490A43A9E463A /* Organize.swift */,
+				594DE876861DD7B9BE3013A8 /* Panel.swift */,
+				0039B3CE749E85F1E22ACD51 /* ReportViews.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		C14CEF12DDD9177EC412F30E = {
+			isa = PBXGroup;
+			children = (
+				83DC0C55018E8B745035928C /* 模板与示例 */,
+				1592B4A5484DE2685655ECD5 /* 设计源文件 */,
+				9840BA0F75B7AE29B1858FB0 /* RiJian */,
+				629C17DE856A8C83A136B9B7 /* Tests */,
+				396E12EBCF382EFBDCA6CBA4 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		275A4749C945E7A9DC468CC0 /* RiJianTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C5AE21D368B43DDD6AE1A5AE /* Build configuration list for PBXNativeTarget "RiJianTests" */;
+			buildPhases = (
+				CF0CBF8358CC40373E80E925 /* Sources */,
+				9ED9F36481CE47E0C431C21D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RiJianTests;
+			packageProductDependencies = (
+			);
+			productName = RiJianTests;
+			productReference = BE24C25FD581481C97794D86 /* RiJianTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		3F10FEBC15509E9D7624F2A5 /* RiJian */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B394EFFFBF715A06BD6552C5 /* Build configuration list for PBXNativeTarget "RiJian" */;
+			buildPhases = (
+				2A5854F108BA98A1A48C19B4 /* Sources */,
+				6513EC028988BCD6B5D95F5C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RiJian;
+			packageProductDependencies = (
+			);
+			productName = RiJian;
+			productReference = A41772AAF2795B5E3A7957E6 /* 日笺.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		146A72B8A94C91DFDB957B99 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					275A4749C945E7A9DC468CC0 = {
+						ProvisioningStyle = Manual;
+					};
+					3F10FEBC15509E9D7624F2A5 = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = F3A5423FF4AC7CAF822AC867 /* Build configuration list for PBXProject "RiJian" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = C14CEF12DDD9177EC412F30E;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 396E12EBCF382EFBDCA6CBA4 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3F10FEBC15509E9D7624F2A5 /* RiJian */,
+				275A4749C945E7A9DC468CC0 /* RiJianTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6513EC028988BCD6B5D95F5C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F59C3BDCE5E5B56FA5C23D22 /* AppIcon.icns in Resources */,
+				782A6F1CBA63C7B748DB17B7 /* Menu.png in Resources */,
+				DE654C0DA82D90E526B973A1 /* 晨湖.png in Resources */,
+				745E40D6A33B56053A92E7DD /* 模板-每周回顾.md in Resources */,
+				3636BACE66EE94434D32D623 /* 模板-简明日报.md in Resources */,
+				D75DC4501FCDA9C24488DAD5 /* 模板-项目进展.md in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9ED9F36481CE47E0C431C21D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DBC276AC03887DC443F824DC /* 模板-每周回顾.md in Resources */,
+				814A3ACC911B0CCAA0DC352C /* 模板-简明日报.md in Resources */,
+				CB33FF39388E21BE21891EE3 /* 模板-项目进展.md in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2A5854F108BA98A1A48C19B4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				48964728C558E39101A6751B /* App.swift in Sources */,
+				72F62A920533EF2D8907929F /* Components.swift in Sources */,
+				54A7E8EC758891A4CC7B50BC /* Editors.swift in Sources */,
+				430996FA09F84C6046DE7EB6 /* Models.swift in Sources */,
+				72350C078947BB1A92B506A1 /* Organize.swift in Sources */,
+				FF5DC05AA4F00B732813CED8 /* Panel.swift in Sources */,
+				C7B4DBD13C8DD474AFB0E7D1 /* Preview.swift in Sources */,
+				C2F508E1AFAE7F7F588650B6 /* ReportViews.swift in Sources */,
+				C95812A75BEE8681FACC19CF /* Reports.swift in Sources */,
+				4A939140351CF09145335F9F /* Session.swift in Sources */,
+				50B5F4BBDB16F720B31EC3B0 /* StatusPlacement.swift in Sources */,
+				A2682CBC6CCCC62F30FAA520 /* Store.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CF0CBF8358CC40373E80E925 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				65C501C7486050AC2A6302EF /* BehaviorTests.swift in Sources */,
+				AD3F1E21C983B74D54950E46 /* Models.swift in Sources */,
+				D560BF1B449FB69A8BD43666 /* Reports.swift in Sources */,
+				9E392581F75C96B96104723D /* Session.swift in Sources */,
+				6D76E495F414CFFEA2549185 /* SessionTests.swift in Sources */,
+				83C2097C340895CCB5B5220C /* StatusPlacement.swift in Sources */,
+				0255716EBBF9CBC7B637D7F2 /* StatusPlacementTests.swift in Sources */,
+				F035BAF9EBD77F7D549E37D8 /* Store.swift in Sources */,
+				A02F9513B5DFA1FCF67A0FAF /* StoreTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		3B16D36CC8806A55FC9BF3D4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 3;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_LANGUAGE = "zh-Hans";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.2;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		3F4E90FB6F8EE00586B82902 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.rijian.tests;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		82D8049F7BCFA34D067B4DAD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = RiJian/RiJian.entitlements;
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				INFOPLIST_FILE = RiJian/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.rijian.local;
+				PRODUCT_MODULE_NAME = RiJian;
+				PRODUCT_NAME = "日笺";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		A103049311C55241513AA99F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 3;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_LANGUAGE = "zh-Hans";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.2;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B56BF8F7A29588D65ACDFD43 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.rijian.tests;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		D41D68FCF56F485243768D5A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = RiJian/RiJian.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				INFOPLIST_FILE = RiJian/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.rijian.local;
+				PRODUCT_MODULE_NAME = RiJian;
+				PRODUCT_NAME = "日笺";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B394EFFFBF715A06BD6552C5 /* Build configuration list for PBXNativeTarget "RiJian" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D41D68FCF56F485243768D5A /* Debug */,
+				82D8049F7BCFA34D067B4DAD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C5AE21D368B43DDD6AE1A5AE /* Build configuration list for PBXNativeTarget "RiJianTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3F4E90FB6F8EE00586B82902 /* Debug */,
+				B56BF8F7A29588D65ACDFD43 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F3A5423FF4AC7CAF822AC867 /* Build configuration list for PBXProject "RiJian" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A103049311C55241513AA99F /* Debug */,
+				3B16D36CC8806A55FC9BF3D4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 146A72B8A94C91DFDB957B99 /* Project object */;
+}

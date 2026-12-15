@@ -1,0 +1,63 @@
+name: RiJian
+options:
+  deploymentTarget:
+    macOS: '14.0'
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    ENABLE_HARDENED_RUNTIME: YES
+    MARKETING_VERSION: "1.0.2"
+    CURRENT_PROJECT_VERSION: "3"
+    DEVELOPMENT_LANGUAGE: zh-Hans
+    SWIFT_EMIT_LOC_STRINGS: NO
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  RiJian:
+    type: application
+    platform: macOS
+    productName: 日笺
+    sources:
+      - path: RiJian
+        excludes: [Info.plist, RiJian.entitlements]
+      - path: 设计源文件/晨湖.png
+        buildPhase: resources
+      - path: 模板与示例
+        includes: ["模板-*.md"]
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.rijian.local
+        PRODUCT_NAME: 日笺
+        PRODUCT_MODULE_NAME: RiJian
+        INFOPLIST_FILE: RiJian/Info.plist
+        CODE_SIGN_ENTITLEMENTS: RiJian/RiJian.entitlements
+        ENABLE_APP_SANDBOX: YES
+        ENABLE_USER_SELECTED_FILES: readwrite
+      configs:
+        Release:
+          CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+  RiJianTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests
+      - RiJian/Core
+      - RiJian/Session.swift
+      - path: 模板与示例
+        includes: ["模板-*.md"]
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.rijian.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  RiJian:
+    build:
+      targets:
+        RiJian: all
+        RiJianTests: [test]
+    test:
+      targets: [RiJianTests]
