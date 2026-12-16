@@ -7,7 +7,7 @@ enum MainTab: String, CaseIterable {
     case notes = "笔记"
     case reports = "报告"
 }
-enum Page: Hashable { case home, plan, note, calendar, tags, search, report, export, settings }
+enum Page: Hashable { case home, plan, note, calendar, tags, search, report, export, settings, persistent, move }
 enum Theme: String, CaseIterable {
     case system = "跟随系统"
     case light = "浅色"
@@ -64,6 +64,9 @@ struct Question: Identifiable {
     var scope = 0
     var searchTag: UUID?
     var folded = false
+    var persistentPhase = Plan.Phase.active
+    var moveIDs = Set<UUID>()
+    var moveTarget = Days.start(Date())
     var plan = Plan() { didSet { edited() } }
     var note = Note() { didSet { edited() } }
     var cursor = 0
@@ -103,8 +106,8 @@ struct Question: Identifiable {
                 originalPlan = data.plans.first { $0.id == p.id } ?? Plan(id: p.id)
                 plan = p
                 tab = .plans
-                day = Days.read(p.day)
-                path = [.plan]
+                if p.kind == .daily { day = Days.read(p.day) }
+                path = p.kind == .daily ? [.plan] : [.persistent, .plan]
             case .note(let n, let selection):
                 originalNote = data.notes.first { $0.id == n.id } ?? Note(id: n.id)
                 note = n
@@ -202,6 +205,14 @@ struct Question: Identifiable {
         draftSaved = false
         push(.plan)
     }
+    func editPersistent(_ kind: PlanKind) {
+        let start = page == .persistent ? today : day
+        let p = Plan(
+            title: quick, day: Days.key(start), tags: filter.map { [$0] } ?? [],
+            endDay: kind == .deadline ? Days.key(Days.add(7, to: start)) : nil,
+            checkIns: kind == .habit ? [] : nil)
+        edit(p)
+    }
     func editNote(_ value: Note? = nil) {
         let n = value ?? Note(tags: filter.map { [$0] } ?? [])
         originalNote = n
@@ -211,6 +222,10 @@ struct Question: Identifiable {
         push(.note)
     }
     func newRecord() {
+        if page == .persistent {
+            editPersistent(.deadline)
+            return
+        }
         guard page == .home else { return }
         if tab == .notes { editNote() } else { edit() }
     }
@@ -266,21 +281,74 @@ struct Question: Identifiable {
             focusSerial += 1
         }
     }
+    func beginMove(_ plans: [Plan]) {
+        let candidates = plans.filter { $0.kind == .daily }
+        guard let first = candidates.first else { return }
+        moveIDs = Set(candidates.map(\.id))
+        moveTarget = first.day == Days.key(today) ? Days.add(1, to: today) : today
+        push(.move)
+    }
     func move(_ p: Plan, to date: Date) {
-        var updated = p
-        updated.day = Days.key(date)
-        guard updated.day != p.day, mutate({ try $0.upsert(updated) }) else { return }
-        toast(
-            "已移到 " + Days.label(date),
-            undo: { [weak self] in
-                guard let self, var current = self.data.plans.first(where: { $0.id == p.id }),
-                    current.day == updated.day
-                else { return }
-                current.day = p.day
-                if self.mutate({ try $0.upsert(current) }) { self.toast("已撤销移动") }
+        move([p.id], to: date)
+    }
+    func move(_ ids: Set<UUID>, to date: Date) {
+        let target = Days.key(date)
+        let originals = data.plans.filter { ids.contains($0.id) && $0.kind == .daily && $0.day != target }
+        guard !originals.isEmpty else { return }
+        guard
+            mutate({ library in
+                for var plan in originals {
+                    plan.day = target
+                    try library.upsert(plan)
+                }
             })
+        else { return }
+        let source = day
+        let follow = page == .move && quick.isEmpty && path.count == 1
+        if page == .move { pop() }
+        if follow { day = Days.start(date) }
+        toast("已将 \(originals.count) 项移到 " + Days.label(date)) { [weak self] in
+            guard let self else { return }
+            if self.mutate({ library in
+                for old in originals {
+                    guard var current = library.plans.first(where: { $0.id == old.id }),
+                        current.kind == .daily, current.day == target
+                    else { continue }
+                    current.day = old.day
+                    try library.upsert(current)
+                }
+            }) {
+                if follow && self.quick.isEmpty && Days.key(self.day) == target { self.day = source }
+                self.toast("已撤销移动")
+            }
+        }
+    }
+    func checkIn(_ p: Plan, on date: Date) {
+        guard var current = data.plans.first(where: { $0.id == p.id }) else { return }
+        let checked = current.isDone(on: date)
+        guard
+            mutate({ library in
+                try current.toggleCheckIn(on: date, today: today)
+                try library.upsert(current)
+            })
+        else { return }
+        toast(Days.label(date) + (checked ? " 已取消打卡" : " 打卡成功")) { [weak self] in
+            guard let self, var latest = self.data.plans.first(where: { $0.id == p.id }),
+                latest.isDone(on: date) != checked
+            else { return }
+            if self.mutate({ library in
+                try latest.toggleCheckIn(on: date, today: self.today)
+                try library.upsert(latest)
+            }) {
+                self.toast("已撤销")
+            }
+        }
     }
     func toggle(_ p: Plan) {
+        guard p.kind != .habit else {
+            checkIn(p, on: day)
+            return
+        }
         let save = {
             var value = p
             value.toggle()
@@ -323,7 +391,17 @@ struct Question: Identifiable {
             l.draft = nil
         }) {
             if isPlan {
-                day = Days.read(plan.day)
+                if plan.kind == .daily {
+                    day = Days.read(plan.day)
+                    if path == [.persistent, .plan] { path.removeFirst() }
+                } else if let saved = data.plans.first(where: { $0.id == plan.id }) {
+                    persistentPhase = saved.phase(today: Days.key(today))
+                    if path == [.plan],
+                        !saved.overlaps(from: Days.key(day), through: Days.key(day), today: Days.key(today))
+                    {
+                        path.insert(.persistent, at: 0)
+                    }
+                }
                 if creating { quick = "" }
                 if let filter, !plan.tags.contains(filter) { self.filter = nil }
                 if plan.done { folded = false }
@@ -353,7 +431,8 @@ struct Question: Identifiable {
         let title = p ? plan.title : note.displayTitle
         question = Question(
             title: p ? "删除这项计划？" : "删除这篇笔记？",
-            body: "「\(String(title.prefix(35)))」" + (p ? "和所属里程碑" : "") + "将从本机删除，无法撤销。",
+            body: "「\(String(title.prefix(35)))」" + (p ? (plan.kind == .habit ? "和所有打卡记录" : "和所属里程碑") : "")
+                + "将从本机删除，无法撤销。",
             action: "删除", dangerous: true
         ) {
             if self.mutate({ $0.delete(id) }) {

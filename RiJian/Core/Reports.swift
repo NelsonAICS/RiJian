@@ -59,21 +59,50 @@ enum Reports {
         var pending = [String]()
         var upcoming = [String]()
         var reached = [String]()
-        let plans = snapshots.values.map(\.plan).sorted {
+        let last = Days.key(Days.add(-1, to: stop))
+        let today = Days.key(now)
+        // Report a correction on the day it belongs to, even if it was entered later.
+        let habits = data.plans.compactMap { current -> Plan? in
+            guard let checks = current.checkIns, current.created <= now else { return nil }
+            var habit = snapshots[current.id]?.plan ?? current
+            guard habit.kind == .habit else { return nil }
+            if snapshots[current.id] == nil && !checks.contains(where: period.contains) { return nil }
+            habit.checkIns = checks
+            return habit
+        }
+        let plans = (snapshots.values.map(\.plan).filter { $0.kind != .habit } + habits).sorted {
             ($0.created, $0.id.uuidString) > ($1.created, $1.id.uuidString)
         }
         for p in plans where matches(p.tags) {
             if nextPeriod.contains(p.day) && !p.done { upcoming.append(p.title) }
-            guard period.contains(p.day) || changed.contains(p.id) else { continue }
+            guard p.overlaps(from: period.lowerBound, through: last, today: today) || changed.contains(p.id)
+            else { continue }
+            if let checks = p.checkIns {
+                let firstDay = max(p.day, period.lowerBound)
+                let lastDay = min(p.endDay ?? last, last)
+                let target = Days.distance(from: Days.read(firstDay), to: Days.read(lastDay)) + 1
+                guard target > 0 else { continue }
+                let hits = checks.filter { period.contains($0) && $0 <= today && p.includes($0) }.count
+                let line = p.title + "　打卡 \(hits)/\(target) 天"
+                if hits == target {
+                    complete.append(line)
+                } else if hits > 0 {
+                    ongoing.append(line)
+                } else {
+                    pending.append(line)
+                }
+                continue
+            }
+            let title = p.title + (p.endDay.map { "（\($0) 截止）" } ?? "")
             if p.done {
                 guard let time = p.completed, within(time) else { continue }
-                complete.append(p.title)
+                complete.append(title)
             } else if p.progress > 0 || p.stepCount > 0 {
-                var s = "\(p.title)　\(p.progress)%"
+                var s = "\(title)　\(p.progress)%"
                 if p.mode == .milestones { s += "（\(p.stepCount)/\(p.steps.count) 里程碑）" }
                 ongoing.append(s)
             } else {
-                pending.append(p.title)
+                pending.append(title)
             }
             for step in p.steps where step.completed.map(within) == true {
                 reached.append(p.title + " · " + step.title)
@@ -135,14 +164,17 @@ struct ExportBatch {
     var notes: [Note]
     var title: String
     var name: String
+    private var range: ClosedRange<String>?
     var empty: Bool { plans.isEmpty && notes.isEmpty }
 
     init(data: Library, from: Date, through: Date, plans: Bool, notes: Bool) {
         let a = Days.key(from)
         let b = Days.key(through)
+        let today = Days.key(.now)
+        if a <= b { range = a...b }
         self.plans =
             plans
-            ? data.plans.filter { $0.day >= a && $0.day <= b }
+            ? data.plans.filter { $0.overlaps(from: a, through: b, today: today) }
                 .sorted { ($0.day, $0.created) < ($1.day, $1.created) } : []
         self.notes =
             notes
@@ -175,9 +207,19 @@ struct ExportBatch {
             parts.append("## 计划")
             parts.append(
                 plans.map { p in
-                    var row = "- [\(p.done ? "x" : " ")] \(Markdown.escape(p.title))　\(p.day)"
-                    if let m = p.minute { row += " " + Days.time(m) }
-                    row += "　\(p.progress)%" + labels(p.tags)
+                    var row: String
+                    if let checks = p.checkIns {
+                        let dates = checks.filter { range?.contains($0) ?? true }.sorted()
+                        row = "- \(Markdown.escape(p.title))　每日打卡　\(p.day) 至 \(p.endDay ?? "长期")" + labels(p.tags)
+                        row +=
+                            "\n  - 打卡 \(dates.count) 天" + (dates.isEmpty ? "" : "　" + dates.joined(separator: "、"))
+                    } else {
+                        row = "- [\(p.done ? "x" : " ")] \(Markdown.escape(p.title))　\(p.day)"
+                        if let end = p.endDay { row += " 至 " + end }
+                        if let m = p.minute { row += " " + Days.time(m) }
+                        if p.endDay != nil { row += " 截止" }
+                        row += "　\(p.progress)%" + labels(p.tags)
+                    }
                     if !p.memo.isEmpty { row += "\n  " + p.memo.replacingOccurrences(of: "\n", with: "\n  ") }
                     for s in p.steps where p.mode == .milestones {
                         row += "\n  - [\(s.completed == nil ? " " : "x")] " + Markdown.escape(s.title)

@@ -205,7 +205,7 @@ struct ExportView: View {
                 VStack(spacing: 0) {
                     Toggle(isOn: $plans) {
                         HStack {
-                            Label("计划与里程碑", systemImage: "checklist")
+                            Label("计划、打卡与里程碑", systemImage: "checklist")
                             Spacer()
                             Text("\(batch.plans.count) 项").foregroundStyle(Color.quiet)
                         }
@@ -232,7 +232,7 @@ struct ExportView: View {
                 Caption(
                     start > end
                         ? "结束日期不能早于开始日期。"
-                        : batch.empty ? "当前没有可导出的记录，请调整范围或内容。" : "按计划日期和笔记修改日期筛选。保留进度、标签与笔记原文，合并为一个文件。")
+                        : batch.empty ? "当前没有可导出的记录，请调整范围或内容。" : "包含所选日期内的计划、打卡记录和更新过的笔记。跨日计划只导出一次。")
             }.bodyPadding()
         }
         Footer {

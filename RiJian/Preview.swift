@@ -9,7 +9,10 @@
                 try? await Task.sleep(for: .milliseconds(450))
                 guard session.theme == theme, view.window?.isVisible == true,
                     let bitmap = view.bitmapImageRepForCachingDisplay(in: view.bounds)
-                else { print("Missing panel or incorrect setting", theme); exit(11) }
+                else {
+                    print("Missing panel or incorrect setting", theme)
+                    exit(11)
+                }
                 view.cacheDisplay(in: view.bounds, to: bitmap)
                 // The left gutter shows the canvas on every page. Check both
                 // the native appearance and what SwiftUI actually painted.
@@ -20,9 +23,12 @@
                 let systemDark = NSApp.effectiveAppearance.bestMatch(from: names) == .darkAqua
                 let dark = theme == .dark || (theme == .system && systemDark)
                 print("Appearance", theme.rawValue, view.effectiveAppearance.name.rawValue, "canvas", pixel)
-                guard (theme != .system || NSApp.appearance == nil), (match == .darkAqua) == dark,
+                guard theme != .system || NSApp.appearance == nil, (match == .darkAqua) == dark,
                     dark ? pixel.greenComponent < 0.3 : pixel.greenComponent > 0.8
-                else { print("Popover did not adopt the selected theme"); exit(13) }
+                else {
+                    print("Popover did not adopt the selected theme")
+                    exit(13)
+                }
             }
             await check(.dark)  // Restored from test preferences at launch.
             session.push(.settings)
@@ -142,6 +148,47 @@
                     session.query = "改版"
                     try await snap("search")
                     session.goBack()
+                    session.select(.plans)
+                    session.push(.persistent)
+                    try await snap("persistent-empty")
+                    session.goBack()
+                    let yesterday = Days.add(-1, to: session.today)
+                    let start = Days.key(Days.add(-8, to: session.today))
+                    let habit = Plan(
+                        title: "睡前阅读 30 分钟", day: start, tags: [tags[1]],
+                        checkIns: Set([-7, -5, -3, -2, -1, 0].map { Days.key(Days.add($0, to: now)) }))
+                    let deadline = Plan(
+                        title: "完成产品改版方案", day: start, minute: 1020, tags: [tags[0]],
+                        mode: .milestones, steps: p.steps, endDay: Days.key(Days.add(4, to: now)))
+                    session.mutate { data in
+                        for old in examples { data.delete(old.id) }
+                        try data.upsert(
+                            Plan(
+                                title: "整理访谈记录", day: Days.key(yesterday), minute: 900,
+                                tags: [tags[0]], mode: .manual, manual: 60), at: yesterday)
+                        try data.upsert(Plan(title: "归还图书馆的书", day: Days.key(yesterday)), at: yesterday)
+                        try data.upsert(deadline)
+                        try data.upsert(habit)
+                        try data.upsert(Plan(title: "湖边慢跑 5 公里", day: start, tags: [tags[4]], checkIns: []))
+                        try data.upsert(Plan(title: "和研发确认评审时间", minute: 630, tags: [tags[0]]))
+                    }
+                    try await snap("persistent-home")
+                    session.beginMove(session.data.unfinishedDaily(on: yesterday))
+                    try await snap("move")
+                    session.goBack()
+                    session.push(.persistent)
+                    try await snap("persistent")
+                    window.appearance = NSAppearance(named: .darkAqua)
+                    try await snap("persistent-dark")
+                    window.appearance = NSAppearance(named: .aqua)
+                    session.edit(session.data.plans.first { $0.id == habit.id })
+                    try await snap("habit")
+                    session.goBack()
+                    session.edit(session.data.plans.first { $0.id == deadline.id })
+                    try await snap("deadline")
+                    session.goBack()
+                    session.editPersistent(.habit)
+                    try await snap("habit-new")
                     print(url.path)
                     exit(0)
                 } catch {

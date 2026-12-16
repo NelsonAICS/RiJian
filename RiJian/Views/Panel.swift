@@ -22,6 +22,8 @@ struct PanelRoot: View {
                 case .search: SearchView()
                 case .settings: SettingsView()
                 case .calendar: CalendarView()
+                case .persistent: PersistentPlansView()
+                case .move: MovePlansView()
                 case .report: ReportView()
                 case .export: ExportView()
                 }
@@ -184,22 +186,35 @@ struct PlansView: View {
     @Environment(\.accessibilityReduceMotion) private var reduced
     var body: some View {
         @Bindable var app = app
-        let items = app.data.plans(on: app.day, tag: app.filter)
-        let todo = items.filter { !$0.done }
-        let finished = items.filter(\.done)
+        let items = app.data.plans(on: app.day, tag: app.filter, today: app.today)
+        let todo = items.filter { !$0.isDone(on: app.day) }
+        let finished = items.filter { $0.isDone(on: app.day) }
         ScrollViewReader { reader in
             ScrollView {
                 VStack(spacing: 0) {
                     Banner(done: finished.count, count: items.count).id("top")
-                    if !items.isEmpty || app.filter != nil {
-                        HStack(spacing: 7) {
+                    PlanShortcuts()
+                    HStack(spacing: 7) {
+                        if !items.isEmpty {
                             Text("待完成").font(.system(size: 13, weight: .semibold))
                             Text("\(todo.count)").font(.system(size: 12)).foregroundStyle(Color.quiet)
-                            Spacer()
-                            Filter(id: $app.filter)
-                        }.padding(.horizontal, 3).frame(height: 42)
-                    }
-                    if !todo.isEmpty { PlanGroup(plans: todo) }
+                            Divider().frame(height: 12)
+                        }
+                        Button {
+                            app.persistentPhase = .active
+                            app.push(.persistent)
+                        } label: {
+                            HStack(spacing: 5) {
+                                Image(systemName: "infinity")
+                                Text("持久计划")
+                                Image(systemName: "chevron.right").font(.system(size: 9, weight: .semibold))
+                            }.font(.system(size: 12.5, weight: .medium)).foregroundStyle(Color.jade)
+                                .padding(.horizontal, 3).frame(height: 28)
+                        }.buttonStyle(Press()).help("管理截止倒计时和每日打卡")
+                        Spacer(minLength: 0)
+                        Filter(id: $app.filter)
+                    }.padding(.horizontal, 3).frame(height: 42)
+                    if !todo.isEmpty { PlanGroup(plans: todo, date: app.day) }
                     if !finished.isEmpty {
                         Button {
                             app.folded.toggle()
@@ -211,7 +226,7 @@ struct PlansView: View {
                                 Text("\(finished.count)").font(.system(size: 12))
                             }.foregroundStyle(Color.quiet).padding(.horizontal, 5).frame(height: 32)
                         }.buttonStyle(Press()).fillLeft().frame(height: 42)
-                        if !app.folded { PlanGroup(plans: finished) }
+                        if !app.folded { PlanGroup(plans: finished, date: app.day) }
                     }
                     if items.isEmpty {
                         VStack(spacing: 15) {
@@ -224,7 +239,7 @@ struct PlansView: View {
                             } else {
                                 Action("清除筛选") { app.filter = nil }
                             }
-                        }.padding(.top, app.filter == nil ? 60 : 32)
+                        }.padding(.top, app.filter == nil ? 28 : 16)
                     }
                 }.padding(.horizontal, 18).padding(.bottom, 13)
                     .animation(reduced ? nil : .snappy(duration: 0.23), value: finished.map(\.id))
@@ -271,11 +286,13 @@ struct PlansView: View {
 }
 struct PlanGroup: View {
     let plans: [Plan]
+    let date: Date
     var body: some View {
         LazyVStack(spacing: 0) {
             ForEach(plans) { p in
                 if p.id != plans.first?.id { Rule().padding(.horizontal, 14) }
-                PlanRow(plan: p)
+                if p.kind == .daily { PlanRow(plan: p) }
+                else { PersistentRow(plan: p, date: date) }
             }
         }.card()
     }
@@ -330,6 +347,8 @@ struct PlanRow: View {
             if plan.day != Days.key(Days.add(1, to: app.today)) {
                 Button("移到明天") { app.move(plan, to: Days.add(1, to: app.today)) }
             }
+            Button("移到指定日期…") { app.beginMove([plan]) }
+            Divider()
             Button("导出此计划…") {
                 let batch = ExportBatch(plan: plan)
                 app.exportFile(batch.document(in: app.data), name: batch.name)

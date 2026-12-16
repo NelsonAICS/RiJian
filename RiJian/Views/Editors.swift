@@ -19,7 +19,7 @@ struct PlanEditor: View {
                         TextField("添加备注…", text: $app.plan.memo, axis: .vertical)
                             .font(.system(size: 13)).foregroundStyle(Color.quiet).lineLimit(1...5)
                     }.textFieldStyle(.plain).padding(14).card()
-                    DateLine()
+                    ScheduleEditor()
                     HStack {
                         Text("标签").font(.system(size: 13, weight: .semibold))
                         Spacer()
@@ -27,39 +27,10 @@ struct PlanEditor: View {
                             .font(.system(size: 12))
                     }.padding(.top, 2)
                     TagSelect(addButton: false, ids: $app.plan.tags)
-                    Text("进度方式").font(.system(size: 13, weight: .semibold)).padding(.top, 3)
-                    Segments(
-                        labels: ProgressMode.allCases.map(\.rawValue),
-                        index: ProgressMode.allCases.firstIndex(of: app.plan.mode)!
-                    ) { i in
-                        let new = ProgressMode.allCases[i]
-                        guard new != app.plan.mode else { return }
-                        if app.plan.mode == .milestones
-                            && app.plan.steps.contains(where: { !$0.title.trimmed.isEmpty })
-                        {
-                            app.question = Question(
-                                title: "切换进度方式？", body: "保存后将移除原有里程碑。", action: "切换", dangerous: true
-                            ) {
-                                app.plan.changeMode(new)
-                            }
-                        } else {
-                            app.plan.changeMode(new)
-                            if new == .milestones { focusedStep = app.plan.steps.first?.id }
-                        }
-                    }
-                    switch app.plan.mode {
-                    case .check:
-                        HStack(spacing: 4) {
-                            Tick(done: app.plan.done) { app.plan.toggle() }
-                            Text("标为已完成").font(.system(size: 13))
-                            Spacer()
-                        }.padding(8).card()
-                    case .manual: manual
-                    case .milestones:
-                        Steps(focus: $focusedStep)
-                            .onChange(of: app.plan.steps.count) { _, _ in
-                                if let id = app.plan.steps.last?.id { reader.scrollTo(id, anchor: .bottom) }
-                            }
+                    if app.plan.kind == .habit {
+                        CheckInHistory()
+                    } else {
+                        progressControls(reader)
                     }
                 }.bodyPadding()
             }
@@ -78,6 +49,42 @@ struct PlanEditor: View {
                 .disabled(app.plan.title.trimmed.isEmpty)
         }
         .onAppear { titleFocus = !app.isExisting && app.plan.title.isEmpty }
+    }
+    @ViewBuilder private func progressControls(_ reader: ScrollViewProxy) -> some View {
+        Text("进度方式").font(.system(size: 13, weight: .semibold)).padding(.top, 3)
+        Segments(
+            labels: ProgressMode.allCases.map(\.rawValue),
+            index: ProgressMode.allCases.firstIndex(of: app.plan.mode)!
+        ) { i in
+            let new = ProgressMode.allCases[i]
+            guard new != app.plan.mode else { return }
+            if app.plan.mode == .milestones
+                && app.plan.steps.contains(where: { !$0.title.trimmed.isEmpty })
+            {
+                app.question = Question(
+                    title: "切换进度方式？", body: "保存后将移除原有里程碑。", action: "切换", dangerous: true
+                ) {
+                    app.plan.changeMode(new)
+                }
+            } else {
+                app.plan.changeMode(new)
+                if new == .milestones { focusedStep = app.plan.steps.first?.id }
+            }
+        }
+        switch app.plan.mode {
+        case .check:
+            HStack(spacing: 4) {
+                Tick(done: app.plan.done) { app.plan.toggle() }
+                Text("标为已完成").font(.system(size: 13))
+                Spacer()
+            }.padding(8).card()
+        case .manual: manual
+        case .milestones:
+            Steps(focus: $focusedStep)
+                .onChange(of: app.plan.steps.count) { _, _ in
+                    if let id = app.plan.steps.last?.id { reader.scrollTo(id, anchor: .bottom) }
+                }
+        }
     }
     private var manual: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -118,9 +125,14 @@ struct DateLine: View {
     var body: some View {
         HStack(spacing: 7) {
             Image(systemName: "calendar").foregroundStyle(Color.quiet)
-            Text("日期")
+            let deadline = app.plan.kind == .deadline
+            Text(deadline ? "截止" : "日期")
             DatePicker(
-                "日期", selection: Binding(get: { Days.read(app.plan.day) }, set: { app.plan.day = Days.key($0) }),
+                deadline ? "截止日期" : "计划日期",
+                selection: Binding(
+                    get: { Days.read(app.plan.endDay ?? app.plan.day) },
+                    set: { if deadline { app.plan.endDay = Days.key($0) } else { app.plan.day = Days.key($0) } }),
+                in: (deadline ? Days.read(app.plan.day) : Date.distantPast)...,
                 displayedComponents: .date
             ).labelsHidden().datePickerStyle(.compact)
             Spacer()

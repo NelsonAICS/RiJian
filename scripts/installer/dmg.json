@@ -1,0 +1,17 @@
+{
+  "title": "日笺",
+  "format": "UDZO",
+  "filesystem": "HFS+",
+  "icon": "payload/日笺.app/Contents/Resources/AppIcon.icns",
+  "background": "window.png",
+  "window": {
+    "position": { "x": 180, "y": 140 },
+    "size": { "width": 640, "height": 400 }
+  },
+  "icon-size": 104,
+  "text-size": 14,
+  "contents": [
+    { "x": 158, "y": 173, "type": "file", "path": "payload/日笺.app" },
+    { "x": 482, "y": 173, "type": "link", "path": "/Applications" }
+  ]
+}

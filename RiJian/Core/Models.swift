@@ -76,6 +76,9 @@ struct Plan: Identifiable, Codable, Equatable {
     var created = Date()
     var updated = Date()
 
+    var endDay: String?
+    var checkIns: Set<String>?
+
     var stepCount: Int { steps.filter { $0.completed != nil }.count }
     var progress: Int {
         switch mode {
@@ -90,6 +93,7 @@ struct Plan: Identifiable, Codable, Equatable {
     var done: Bool { progress == 100 }
 
     mutating func toggle(at time: Date = .now) {
+        guard kind != .habit else { return }
         let wasDone = done
         switch mode {
         case .check: completed = wasDone ? nil : time
@@ -119,6 +123,17 @@ struct Plan: Identifiable, Codable, Equatable {
         var p = self
         p.title = title.onlyLine
         guard !p.title.isEmpty && p.title.count <= 120 else { throw InputIssue("请填写 1 至 120 个字的计划标题。") }
+        if let endDay, endDay < day { throw InputIssue("结束日期不能早于开始日期。") }
+        if let checkIns {
+            guard checkIns.allSatisfy(includes) else { throw InputIssue("调整后的日期范围需要包含已有的打卡记录。") }
+            p.mode = .check
+            p.manual = 0
+            p.previous = 0
+            p.minute = nil
+            p.completed = nil
+            p.steps = []
+            return p
+        }
         guard (0...100).contains(manual) else { throw InputIssue("进度应为 0 到 100 的整数。") }
         if mode == .milestones {
             guard !steps.isEmpty, steps.allSatisfy({ !$0.title.trimmed.isEmpty }) else {
@@ -190,10 +205,13 @@ struct Library: Equatable {
     var quick = ""
     func tag(_ id: UUID) -> Tag? { tags.first { $0.id == id } }
     func labels(_ ids: [UUID]) -> [Tag] { ids.compactMap(tag) }
-    func plans(on d: Date, tag: UUID? = nil) -> [Plan] {
+    func plans(on d: Date, tag: UUID? = nil, today: Date = .now) -> [Plan] {
         let key = Days.key(d)
-        return plans.filter { p in p.day == key && (tag.map(p.tags.contains) ?? true) }
-            .sorted { ($0.created, $0.id.uuidString) > ($1.created, $1.id.uuidString) }
+        let current = Days.key(today)
+        return plans.filter { p in
+            p.overlaps(from: key, through: key, today: current) && (tag.map(p.tags.contains) ?? true)
+        }
+        .sorted { ($0.created, $0.id.uuidString) > ($1.created, $1.id.uuidString) }
     }
     mutating func upsert(_ plan: Plan, at date: Date = .now) throws {
         var p = try plan.validated()
@@ -210,6 +228,15 @@ struct Library: Equatable {
         p.updated = date
         plans.removeAll { $0.id == p.id }
         plans.append(p)
+        // Check-ins carry their own local day. Keep one ledger, not a full copy in every event.
+        if p.kind == .habit {
+            p.checkIns = []
+            if var prior = old, prior.kind == .habit {
+                prior.checkIns = []
+                prior.updated = p.updated
+                if prior == p { return }
+            }
+        }
         let activity =
             p.progress != (old?.progress ?? 0)
             || Set(p.steps.filter { $0.completed != nil }.map(\.id))
