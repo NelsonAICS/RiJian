@@ -325,14 +325,18 @@ struct Track: View {
     }
 }
 struct Empty: View {
+    @Environment(Session.self) private var app
+    @Environment(\.accessibilityReduceMotion) private var reduced
     var title: String
     var detail: String
     var body: some View {
         VStack(spacing: 9) {
-            Image(nsImage: Artwork.lake).resizable().scaledToFill().frame(
+            Image(nsImage: Artwork.image(for: app.scene)).resizable().scaledToFill().frame(
                 width: 108, height: 108, alignment: .leading
             )
-            .clipShape(Circle()).accessibilityHidden(true).padding(.bottom, 6)
+            .clipShape(Circle()).id(app.scene).transition(.opacity)
+            .animation(reduced ? nil : .easeInOut(duration: 0.32), value: app.scene)
+            .accessibilityHidden(true).padding(.bottom, 6)
             Text(title).font(.system(size: 16, weight: .semibold))
             Text(detail).font(.system(size: 13)).foregroundStyle(Color.quiet)
         }.frame(maxWidth: .infinity).multilineTextAlignment(.center)
@@ -349,13 +353,22 @@ struct Caption: View {
 }
 
 enum Artwork {
-    static let lake: NSImage = {
-        if let url = Bundle.main.url(forResource: "晨湖", withExtension: "png"), let image = NSImage(contentsOf: url)
-        {
-            return image
+    // NSImage caches named bundle resources on demand.
+    static func image(for scene: LakeScene) -> NSImage {
+        NSImage(named: scene.rawValue) ?? NSImage(named: LakeScene.morning.rawValue)
+            ?? NSImage(size: NSSize(width: 1, height: 1))
+    }
+}
+
+extension LakeScene {
+    var backdrop: Color {
+        switch self {
+        case .morning: return .pair(0xe6f1ee, 0x273e41)
+        case .daytime: return .pair(0xe2f3fb, 0x203c4a)
+        case .sunset: return .pair(0xffe9d9, 0x473137)
+        case .night: return Color(rgb: 0x162e49)
         }
-        return NSImage(named: "晨湖") ?? NSImage(size: NSSize(width: 1, height: 1))
-    }()
+    }
 }
 
 struct JadeSwitch: ToggleStyle {

@@ -28,6 +28,27 @@
 - **随手记笔记**　选中文字，用工具栏插入 Markdown 标记。收起面板时自动保存草稿，点击「完成」后新笔记会进入列表。常用笔记可以置顶。
 - **按标签查找**　计划和笔记共用标签，支持自定义名称和颜色。按 `⌘F` 搜索「改版」，能同时找到计划和评审笔记。
 
+### 分时湖景与节假日
+
+首页横幅与空白页插画按 Mac 的本地时间切换。早上 5 点显示晨湖，9 点转为晴湖，17 点换成暮湖，19 点进入月夜。切换深浅外观只会调整界面配色。查看其他日期时，湖景仍跟随当前时间。
+
+| [白天](实机预览/晴湖.png) | [傍晚](实机预览/暮湖.png) | [夜间](实机预览/月湖.png) |
+| :---: | :---: | :---: |
+| ![蓝天白云下的雪山与湖面](实机预览/晴湖.png) | ![落日映照的山湖](实机预览/暮湖.png) | ![月光下的雪山](实机预览/月湖.png) |
+
+点击首页日期横幅，或在「迁移计划」中打开日历。**「休」表示放假，「班」表示补班**，圆点表示有计划。选中日期可查看农历、节日和假期进度。普通日期下方的倒计时从所选日期起算，点击可跳到下一个已收录假期的首日。
+
+[查看春节假期](实机预览/春节假期.png) · [查看补班日（深色）](实机预览/补班日.png)
+
+<details>
+<summary>节假日的适用地区、年份和来源</summary>
+
+中国大陆的放假和补班日期按国务院办公厅发布的年度安排整理，覆盖 [2024 年](https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202310/t20231025_3286455.html)、[2025 年](https://www.forestry.gov.cn/c/www/szxx/594663.jhtml)、[2026 年](https://www.beijing.gov.cn/zhengce/zhengcefagui/202511/t20251104_4258873.html) 和 [2027 年](https://www.dxh.gov.cn/ZWGK/zc_zwgk/ZFWJ/TZGG/202611/t20261106_2875104.shtml)。同期二十四节气取自[香港天文台公历与农历对照表](https://www.hko.gov.hk/sc/gts/time/conversion.htm)。
+
+日历可离线使用。其他年份仍显示农历和常见公历、农历节日，不推测调休日期。节日名称本身不代表放假。更新年度数据时，请同步修改[日历数据](RiJian/Core/DayInfo.swift)和[测试](Tests/DayInfoTests.swift)。
+
+</details>
+
 ### 持久计划与迁移
 
 | 持久计划 | 每日打卡 | 迁移未完成计划 |
@@ -121,7 +142,7 @@ open "dist/日笺.app"
 
 ## 开发与测试
 
-日笺 1.1.0 使用 SwiftUI 构建界面，由 AppKit 管理菜单栏和弹窗。发布构建包含 Apple 芯片和 Intel 两种架构。本机使用 Xcode 26.5 构建。
+日笺 1.2.0 使用 SwiftUI 构建界面，由 AppKit 管理菜单栏和弹窗。发布构建包含 Apple 芯片和 Intel 两种架构。本机使用 Xcode 26.5 构建。
 
 <details>
 <summary>制作 PKG 和 DMG 安装包</summary>
@@ -162,13 +183,13 @@ app="$debug/日笺.app/Contents/MacOS/日笺"
 "$app" --verify-ui
 ```
 
-- `test` 构建并运行 XCTest，覆盖跨天倒计时、打卡和补卡、批量迁移与撤销、计划进度、报告、草稿恢复、本地存储和菜单栏位置等行为。
+- `test` 构建并运行 XCTest，覆盖分时湖景、节日与调休、跨天倒计时、打卡和补卡、批量迁移与撤销、计划进度、报告、草稿恢复、本地存储和菜单栏位置等行为。
 - `--verify-popover` 检查真实菜单栏弹窗的展开、输入、收起、恢复和固定。
 - `--verify-appearance` 检查弹窗实际绘制的背景色，验证启动、切换外观和再次展开。
 - `--verify-ui` 使用内存中的示例数据生成界面截图，并输出临时目录路径。
 
-界面验证在调试版中运行，结束后自动退出。当前版本通过了 26 项单元测试，尚未在 Intel Mac 或 macOS 14 上实机验证。
+界面验证在调试版中运行，结束后自动退出。当前版本通过了 32 项单元测试，尚未在 Intel Mac 或 macOS 14 上实机验证。
 
-如需调整构建目标，编辑 [project.yml](project.yml) 后运行 `xcodegen generate`。构建时请保留 [晨湖插画](设计源文件/晨湖.png) 和 [报告模板](模板与示例)。核心模型、存储和报告逻辑在 [RiJian/Core](RiJian/Core)，界面在 [RiJian/Views](RiJian/Views)。
+如需调整构建目标，编辑 [project.yml](project.yml) 后运行 `xcodegen generate`。构建时请保留[晨湖原图](设计源文件/晨湖.png)、[分时插画](RiJian/Scenery)和 [报告模板](模板与示例)。核心模型、存储和报告逻辑在 [RiJian/Core](RiJian/Core)，界面在 [RiJian/Views](RiJian/Views)。
 
 </details>

@@ -57,7 +57,12 @@
                     let defaults = UserDefaults(suiteName: "RiJianPreview")!
                     defaults.removePersistentDomain(forName: "RiJianPreview")
                     let session = try Session(RecordStore(memory: true), prefs: defaults)
-                    print("Artwork", Artwork.lake.size, "Menu", NSImage(named: "Menu")?.size as Any)
+                    for scene in LakeScene.allCases {
+                        guard let image = NSImage(named: scene.rawValue), image.size.width >= 760 else {
+                            print("Missing scene", scene.rawValue)
+                            exit(2)
+                        }
+                    }
                     let host = NSHostingController(rootView: PanelRoot().environment(session))
                     host.sizingOptions = []
                     let window = NSWindow(
@@ -79,6 +84,13 @@
                             to: url.appendingPathComponent(name + ".png"))
                     }
                     try await snap("empty")
+                    for (hour, name) in [(7, "dawn"), (12, "day"), (18, "sunset"), (22, "night")] {
+                        let moment = Days.calendar.date(
+                            bySettingHour: hour, minute: 0, second: 0, of: session.today)!
+                        session.refreshDay(at: moment)
+                        try await snap("lake-" + name)
+                    }
+                    session.refreshDay()
                     let now = Date()
                     let tags = session.data.tags.map(\.id)
                     let p = Plan(
@@ -149,6 +161,18 @@
                     try await snap("search")
                     session.goBack()
                     session.select(.plans)
+                    session.day = Days.read("2027-02-06")
+                    session.push(.calendar)
+                    try await snap("spring-festival")
+                    session.goBack()
+                    try await snap("holiday-banner")
+                    session.day = Days.read("2026-02-14")
+                    window.appearance = NSAppearance(named: .darkAqua)
+                    session.push(.calendar)
+                    try await snap("workday-dark")
+                    session.goBack()
+                    window.appearance = NSAppearance(named: .aqua)
+                    session.day = session.today
                     session.push(.persistent)
                     try await snap("persistent-empty")
                     session.goBack()

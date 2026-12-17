@@ -59,6 +59,7 @@ struct Question: Identifiable {
     var page: Page { path.last ?? .home }
     var day = Days.start(Date())
     var today = Days.start(Date())
+    private(set) var scene = LakeScene.at(.now)
     var filter: UUID?
     var query = ""
     var scope = 0
@@ -153,8 +154,10 @@ struct Question: Identifiable {
             }
         }
     }
-    func refreshDay() {
-        let now = Days.start(.now)
+    func refreshDay(at instant: Date = .now) {
+        let currentScene = LakeScene.at(instant)
+        if currentScene != scene { scene = currentScene }
+        let now = Days.start(instant)
         if day == today && quick.isEmpty { day = now }
         today = now
     }

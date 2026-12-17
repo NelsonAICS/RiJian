@@ -259,69 +259,6 @@ struct TagsView: View {
     }
 }
 
-struct MonthGrid: View {
-    @Environment(Session.self) private var app
-    @Binding var date: Date
-    @Binding var month: Date
-    var body: some View {
-        let days = Set(app.data.plans.filter { $0.kind == .daily }.map(\.day))
-        let periods = app.data.persistentPlans()
-        let today = Days.key(app.today)
-        let start = Days.calendar.dateInterval(of: .month, for: month)!.start
-        let first = Days.monday(start)
-        VStack(spacing: 7) {
-            HStack {
-                IconButton("chevron.left", "上个月") {
-                    month = Days.calendar.date(byAdding: .month, value: -1, to: start)!
-                }
-                Spacer()
-                Text(
-                    "\(String(Days.calendar.component(.year,from:month))) 年 \(Days.calendar.component(.month,from:month)) 月"
-                )
-                .font(.system(size: 16, weight: .semibold))
-                Spacer()
-                IconButton("chevron.right", "下个月") {
-                    month = Days.calendar.date(byAdding: .month, value: 1, to: start)!
-                }
-            }
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 7), spacing: 4) {
-                ForEach(["一", "二", "三", "四", "五", "六", "日"], id: \.self) { day in
-                    Text(day).font(.system(size: 12)).foregroundStyle(Color.quiet).frame(height: 23)
-                }
-                ForEach(0..<42, id: \.self) { i in
-                    let d = Days.add(i, to: first)
-                    let selected = d == date
-                    let key = Days.key(d)
-                    let persistent = periods.contains { $0.overlaps(from: key, through: key, today: today) }
-                    let present = Days.calendar.isDate(d, equalTo: month, toGranularity: .month)
-                    Button {
-                        date = d
-                        month = d
-                    } label: {
-                        Text("\(Days.calendar.component(.day,from:d))")
-                            .font(.system(size: 13, weight: d == app.today || selected ? .bold : .regular))
-                            .foregroundStyle(
-                                selected ? Color.white : (d == app.today ? Color.jade : Color.ink)
-                            )
-                            .frame(width: 32, height: 32).background(
-                                selected ? Color.action : .clear, in: Circle()
-                            )
-                            .overlay(alignment: .bottom) {
-                                if days.contains(key) || persistent {
-                                    Circle().fill(
-                                        selected ? Color.white : Color.jade.opacity(days.contains(key) ? 1 : 0.45)
-                                    ).frame(
-                                        width: 4, height: 4
-                                    ).padding(.bottom, 2)
-                                }
-                            }.opacity(present ? 1 : 0.4)
-                    }.buttonStyle(Press()).accessibilityLabel(Days.label(d, weekday: true))
-                }
-            }
-        }.padding(13).card()
-    }
-}
-
 struct CalendarView: View {
     @Environment(Session.self) private var app
     @State private var date = Days.start(.now)

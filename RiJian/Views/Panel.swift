@@ -129,6 +129,7 @@ struct MainHeader: View {
 struct Banner: View {
     @Environment(Session.self) private var app
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.accessibilityReduceMotion) private var reduced
     let done: Int
     let count: Int
     var title: String {
@@ -138,22 +139,28 @@ struct Banner: View {
         return "计划"
     }
     var body: some View {
-        let bg = Color.pair(0xe6f1ee, 0x273e41)
+        let scene = app.scene
+        let bg = scene.backdrop
+        let dark = scheme == .dark || scene == .night
+        let text: Color = dark ? .white : .ink
+        let info = DayInfo(app.day)
         Button {
             app.push(.calendar)
         } label: {
             ZStack(alignment: .leading) {
                 bg
                 GeometryReader { g in
-                    Image(nsImage: Artwork.lake).resizable().scaledToFill()
+                    Image(nsImage: Artwork.image(for: scene)).resizable().scaledToFill()
                         .frame(width: g.size.width, height: g.size.width / 1.6)
                         .scaleEffect(x: -1, y: 1).offset(y: -g.size.width * 0.148)
-                        .opacity(scheme == .dark ? 0.6 : 1)
+                        .opacity(scheme == .dark && scene != .night ? 0.78 : 1)
+                        .id(scene).transition(.opacity)
                         .accessibilityHidden(true)
                 }.clipped()
                 LinearGradient(
                     stops: [
-                        .init(color: bg, location: 0), .init(color: bg, location: 0.21),
+                        .init(color: bg, location: 0), .init(color: bg, location: 0.25),
+                        .init(color: bg.opacity(0.84), location: 0.42),
                         .init(color: bg.opacity(0), location: 0.78),
                     ],
                     startPoint: .leading, endPoint: .trailing)
@@ -165,19 +172,28 @@ struct Banner: View {
                     }
                     HStack(spacing: 7) {
                         ZStack {
-                            Circle().stroke(Color.quiet.opacity(0.18), lineWidth: 2.6)
+                            Circle().stroke(text.opacity(0.16), lineWidth: 2.6)
                             Circle().trim(from: 0, to: count == 0 ? 0 : CGFloat(done) / CGFloat(count))
-                                .stroke(Color.jade, style: .init(lineWidth: 2.6, lineCap: .round)).rotationEffect(
+                                .stroke(
+                                    dark ? Color(rgb: 0x8fe5d2) : .jade,
+                                    style: .init(lineWidth: 2.6, lineCap: .round)
+                                ).rotationEffect(
                                     .degrees(-90))
                         }.frame(width: 13, height: 13)
                         Text(count == 0 ? "还没有计划" : "已完成 \(done) / \(count) 项").font(.system(size: 12.5))
                             .monospacedDigit()
+                        if let badge = info.bannerLabel {
+                            Text(badge).font(.system(size: 11, weight: .medium))
+                                .padding(.horizontal, 6).padding(.vertical, 2.5)
+                                .background(text.opacity(0.105), in: Capsule())
+                        }
                     }
-                }.padding(.leading, 18)
+                }.foregroundStyle(text).padding(.leading, 18)
             }
+            .animation(reduced ? nil : .easeInOut(duration: 0.32), value: scene)
             .frame(height: 88).clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color.rule, lineWidth: 0.6))
-        }.buttonStyle(Press(hover: false)).help("选择日期")
+        }.buttonStyle(Press(hover: false)).help("选择日期 · " + info.details)
     }
 }
 struct PlansView: View {
@@ -291,8 +307,7 @@ struct PlanGroup: View {
         LazyVStack(spacing: 0) {
             ForEach(plans) { p in
                 if p.id != plans.first?.id { Rule().padding(.horizontal, 14) }
-                if p.kind == .daily { PlanRow(plan: p) }
-                else { PersistentRow(plan: p, date: date) }
+                if p.kind == .daily { PlanRow(plan: p) } else { PersistentRow(plan: p, date: date) }
             }
         }.card()
     }

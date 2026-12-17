@@ -45,7 +45,9 @@ check_app() {
   codesign --verify --all-architectures --strict "$1"
   lipo "$1/Contents/MacOS/日笺" -verify_arch arm64 x86_64
   cmp "$app/Contents/MacOS/日笺" "$1/Contents/MacOS/日笺"
-  test -f "$1/Contents/Resources/晨湖.png"
+  for scene in 晨湖 晴湖 暮湖 月湖; do
+    test -s "$1/Contents/Resources/$scene.png"
+  done
   for template in 简明日报 每周回顾 项目进展; do
     test -f "$1/Contents/Resources/模板-$template.md"
   done
